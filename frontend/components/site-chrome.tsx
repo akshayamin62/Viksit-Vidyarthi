@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { EnquiryProvider, useEnquiry } from "@/components/enquiry";
+import { WhatsAppIcon } from "@/components/icons";
 import { btnInk, headerBtn } from "@/lib/ui";
+
+const WHATSAPP_URL = `https://wa.me/918104215365?text=${encodeURIComponent("Viksit Vidyarthi")}`;
 
 const links = [
   { href: "/", label: "Home" },
@@ -65,10 +68,11 @@ function Header() {
               );
             })}
           </nav>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <button className={`${btnInk} ${headerBtn} !hidden lg:!inline-flex`} type="button" onClick={open}>
               Start a Conversation
             </button>
+            <WhatsAppLink />
             <button className="flex size-11 shrink-0 flex-col items-center justify-center gap-1 rounded-full border border-ink/10 bg-white shadow-sm transition duration-200 hover:border-ink/20 hover:bg-paper hover:shadow-md active:scale-95 lg:hidden" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((value) => !value)}>
               <span className="block h-0.5 w-[18px] bg-ink" />
               <span className="block h-0.5 w-[18px] bg-ink" />
@@ -88,9 +92,25 @@ function Header() {
           <button className={`${btnInk} ${headerBtn} mt-1.5 w-full`} type="button" onClick={() => { setMenu(false); open(); }}>
             Start a Conversation
           </button>
+          <WhatsAppLink className="mt-2 w-full" showLabel />
         </nav>
       </div>
     </header>
+  );
+}
+
+function WhatsAppLink({ className = "", showLabel = false }: { className?: string; showLabel?: boolean }) {
+  return (
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp. Message Viksit Vidyarthi will be ready to send."
+      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#20bd5a] hover:shadow-md active:scale-95 ${showLabel ? "min-h-11 w-full px-5 font-semibold" : "size-11"} ${className}`}
+    >
+      <WhatsAppIcon className="size-6 shrink-0" />
+      {showLabel ? <span>Chat on WhatsApp</span> : null}
+    </a>
   );
 }
 
